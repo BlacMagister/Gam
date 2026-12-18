@@ -1,3 +1,4 @@
+import { cfg } from "./settings";
 import { cell } from "./game";
 import { organs } from "./specimens";
 import { skin, traits, breathe, pulse } from "./flesh";
@@ -50,6 +51,9 @@ function block(x: number, y: number, k: number, s = 1, z = 0, id = -1) {
 }
 export function draw() {
   count = 0;
+  light.color.setRGB(1, 0.86 - a.fill * 0.45, 0.72 - a.fill * 0.46);
+  light.intensity =
+    3 + g[72] * 0.007 + (cfg.safe ? 0 : 0.23 * Math.sin(a.time * 7));
   organs();
   breathe();
   for (let i = 0; i < 64; i++)

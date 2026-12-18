@@ -25,7 +25,7 @@ export const targets = [
 export function cinema(k: number, t: number, id: number) {
   const x = (id % 8) + 0.5,
     y = (id >> 3) + 0.5,
-    w = Math.sin(Math.PI * t),
+    w = Math.max(0, Math.sin(Math.PI * t)),
     u = Math.max(0, Math.min(1, (t - 0.27) / 0.55)),
     h = u * 8;
   if (!cfg.safe) {

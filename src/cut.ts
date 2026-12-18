@@ -1,3 +1,4 @@
+import { glass, splash, lensFrame } from "./lens";
 import { bait } from "./wall";
 import { waiting } from "./game";
 import * as T from "three";
@@ -39,7 +40,7 @@ export async function bootSim(scene: T.Scene) {
   sim = new Sim();
   drops.frustumCulled = false;
   drops.count = 0;
-  scene.add(drops);
+  scene.add(drops, glass);
   for (let i = 0; i < 64; i++) {
     const m = new T.Mesh(
       new T.BufferGeometry(),
@@ -64,8 +65,6 @@ export async function bootSim(scene: T.Scene) {
   }
   bind();
 }
-const lens = new Float32Array(80);
-let next = 0;
 export function spray(
   x: number,
   y: number,
@@ -120,22 +119,7 @@ export function showDrops() {
   drops.count = n;
   drops.instanceMatrix.needsUpdate = true;
   if (drops.instanceColor) drops.instanceColor.needsUpdate = true;
-  for (let i = 0; i < 80; i += 4)
-    if (lens[i + 2] > a.time && cfg.gore) {
-      const t = 3 - lens[i + 2] + a.time,
-        r = lens[i + 3],
-        x = lens[i],
-        y = lens[i + 1] + t * t * 0.24;
-      c.globalAlpha = 0.61 * (1 - t / 3);
-      c.fillStyle = blood();
-      c.beginPath();
-      c.ellipse(x, y, r, r * 1.4, 0, 0, 7);
-      c.fill();
-      c.fillRect(x - r * 0.25, lens[i + 1], r * 0.5, y - lens[i + 1]);
-      c.fillStyle = "#fff7";
-      c.fillRect(x - r * 0.5, y - r, r * 0.29, r * 0.5);
-      c.globalAlpha = 1;
-    }
+  lensFrame();
 }
 export function blade(
   type: number,
@@ -264,7 +248,7 @@ export function cuts(
 ) {
   if (!a.busy) return;
   const t = a.time - started;
-  if (kind >= 0 && !cfg.skip) cinema(kind, t / duration, target);
+  if (kind >= 0 && !cfg.skip) cinema(kind, Math.min(1, t / duration), target);
   for (let j = 0; j < 16; j++)
     if ((g[73] >> j) & 1) {
       const s = (t - 0.07) / 0.105;
@@ -298,14 +282,11 @@ export function cuts(
         }
         spray(x, y, k, r);
         bait(x, y);
-        lens[next++ % 80] = Math.random() * 10 - 1;
-        lens[next++ % 80] = Math.random() * 9;
-        lens[next++ % 80] = a.time + 3;
-        lens[next++ % 80] = 0.04 + Math.random() * 0.11;
+        splash();
       }
       sound(k, x);
     }
-    const age = t - born[i];
+    const age = Math.max(0, t - born[i]);
     if (age < 0.34 && cfg.gore) {
       c.save();
       c.translate(x, y);

@@ -43,6 +43,7 @@ test("gate, drag, clear, powers, death, restart and persistence", async ({
     rules.start(3);
     for (let i = 0; i < 8; i++) {
       g[64] = 1;
+      g[67] = 7;
       a.slot = 0;
       a.x = i;
       a.y = 0;

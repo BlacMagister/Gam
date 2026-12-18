@@ -18,6 +18,7 @@ const map = new T.WebGLRenderTarget(768, 768, { depthBuffer: false }),
   brush = new T.Scene(),
   camera = new T.OrthographicCamera(0, 8, 0, 8, 0.1, 10);
 const ink = new T.ShaderMaterial({
+  side: T.DoubleSide,
   transparent: true,
   depthTest: false,
   uniforms: { tint: { value: new T.Color() } },

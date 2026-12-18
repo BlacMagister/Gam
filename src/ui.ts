@@ -134,6 +134,7 @@ function settings() {
         Object.assign(cfg, {
           [el.id]: el.type === "checkbox" ? el.checked : +el.value,
         });
+        if (!cfg.gore) clean();
         save();
       }),
   );

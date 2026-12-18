@@ -48,7 +48,7 @@ export function organs() {
         const m = samples[cell(i) === 1 ? 0 : cell(i) === 3 ? 5 : 1 + (i % 4)];
         temp.position.set((i % 8) + 0.5, -(i >> 3) - 0.5, 0.24);
         temp.rotation.z = Math.sin(i) * 0.6;
-        const s = 0.88 + 0.05 * Math.sin(state.time * 6 + i);
+        const s = 0.63 + 0.035 * Math.sin(state.time * 6 + i);
         temp.scale.set(s, s, 0.65);
         temp.updateMatrix();
         m.setMatrixAt(m.count++, temp.matrix);
