@@ -16,7 +16,7 @@ export function setup(r:T.WebGLRenderer,s:T.Scene,c:T.Camera){
  layer.position.set(4,-4,-.6);layer.renderOrder=-10;s.add(layer)
  composer=new EffectComposer(r,{alpha:true})
  const noise=new NoiseEffect({blendFunction:BlendFunction.SOFT_LIGHT});noise.blendMode.opacity.value=.16
- composer.addPass(new RenderPass(s,c));composer.addPass(new EffectPass(c,new BloomEffect({intensity:.34,luminanceThreshold:.8,mipmapBlur:true}),noise,new VignetteEffect({darkness:.35}),new ChromaticAberrationEffect({offset:new T.Vector2(.0006,.0003)})))
+ composer.addPass(new RenderPass(s,c));composer.addPass(new EffectPass(c,new BloomEffect({intensity:.34,luminanceThreshold:.8,mipmapBlur:true}),noise,new VignetteEffect({darkness:.35}),new ChromaticAberrationEffect({radialModulation:true,modulationOffset:.1,offset:new T.Vector2(.0006,.0003)})))
 }
 export function stain(x:number,y:number,r=.5,smear=1){
  if(!cfg.gore)return
