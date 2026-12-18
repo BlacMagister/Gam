@@ -12,7 +12,7 @@ Each placed cell scores 1. Clearing L lines scores another 50 × L² × consecut
 
 ## Build from source
 
-Tested locally with Node 24, g++, Emscripten 4.0.12 (activate the SDK and source emsdk_env.sh), Rust 1.88 with wasm32-unknown-unknown, wasm-pack 0.13.1, Blender 4.3 and KTX-Software 4.4.0. Put blender, emcc, toktx, cargo and wasm-pack on PATH. Use a Linux shell at the repository root.
+Tested locally with Node 24, g++, Emscripten 4.0.12 (activate the SDK and source emsdk_env.sh), Rust 1.88 with wasm32-unknown-unknown, wasm-pack 0.13.1, Blender 4.3 with NumPy (install python3-numpy for Ubuntu packages) and KTX-Software 4.4.0. Put blender, emcc, toktx, cargo and wasm-pack on PATH. Use a Linux shell at the repository root.
 
 ```sh
 npm ci
