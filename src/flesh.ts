@@ -1,14 +1,21 @@
-import * as T from 'three'
-import {cfg} from './settings'
-import {state,g} from './game'
-import {fx} from './grade'
-const info=new Float32Array(110*3)
-export const traits=new T.InstancedBufferAttribute(info,3)
-export const pulse=new Float32Array(64).fill(-10)
-const load=new T.TextureLoader()
-export const skin=new T.ShaderMaterial({
- uniforms:{clock:{value:0},gore:{value:1},normalTex:{value:load.load('./normal.png')},ao:{value:load.load('./ao.png')},acid:{value:0},danger:{value:0}},
- vertexShader:`
+import * as T from "three";
+import { cfg } from "./settings";
+import { state, g } from "./game";
+import { fx } from "./grade";
+const info = new Float32Array(110 * 3);
+export const traits = new T.InstancedBufferAttribute(info, 3);
+export const pulse = new Float32Array(64).fill(-10);
+const load = new T.TextureLoader();
+export const skin = new T.ShaderMaterial({
+  uniforms: {
+    clock: { value: 0 },
+    gore: { value: 1 },
+    normalTex: { value: load.load("./normal.png") },
+    ao: { value: load.load("./ao.png") },
+    acid: { value: 0 },
+    danger: { value: 0 },
+  },
+  vertexShader: `
  attribute vec3 tissue; varying vec3 info,N,P,base;
  uniform float clock,danger,acid;
  void main(){
@@ -20,7 +27,7 @@ export const skin=new T.ShaderMaterial({
  if(tissue.x==7.)v.y+=.04*cos(t+v.x*9.);
  v.y-=acid*.13*(1.+sin(v.x*15.+t));
  gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(v,1.);}`,
- fragmentShader:`
+  fragmentShader: `
  varying vec3 info,N,P,base;uniform sampler2D normalTex,ao;uniform float clock,gore,acid,danger;
  float ring(float d,float r){return 1.-smoothstep(r,r+.012,abs(d));}
  void main(){
@@ -54,6 +61,13 @@ export const skin=new T.ShaderMaterial({
  col+=vec3(.07,.56,.015)*acid;
  gl_FragColor=vec4(col,1.);
  #include <colorspace_fragment>
- }`
-})
-export function breathe(){const u=skin.uniforms;u.clock.value=state.time;u.gore.value=cfg.gore;u.acid.value=fx.acid;u.danger.value=state.fill+g[72]/100;traits.needsUpdate=true}
+ }`,
+});
+export function breathe() {
+  const u = skin.uniforms;
+  u.clock.value = state.time;
+  u.gore.value = cfg.gore;
+  u.acid.value = fx.acid;
+  u.danger.value = state.fill + g[72] / 100;
+  traits.needsUpdate = true;
+}
