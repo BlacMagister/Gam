@@ -22,6 +22,9 @@ mat=b.data.materials.new('wet')
 mat.use_nodes=True
 nodes=mat.node_tree.nodes
 link=mat.node_tree.links.new
+vc=nodes.new('ShaderNodeVertexColor')
+vc.layer_name='Color'
+link(vc.outputs[0],nodes['Principled BSDF'].inputs['Base Color'])
 tex=nodes.new('ShaderNodeTexImage')
 tex.image=b.data.images['normal']
 nm=nodes.new('ShaderNodeNormalMap')
