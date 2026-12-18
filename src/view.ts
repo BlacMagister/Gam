@@ -1,3 +1,4 @@
+import {setup,render} from './grade'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import {g,state as a,pos as p,size,rules,$,measure} from './game'
@@ -7,6 +8,7 @@ const geo=new RoundedBoxGeometry(.96,.96,.55,2,.14)
 const blocks=new T.InstancedMesh(geo,new T.MeshStandardMaterial(),110),obj=new T.Object3D(),color=new T.Color()
 const light=new T.DirectionalLight(0xffdfc4,3);light.position.set(-3,5,6)
 scene.add(blocks,light,new T.AmbientLight(0xe9b4a5,1))
+setup(renderer,scene,cam)
 blocks.frustumCulled=false
 export function resize(){
  measure(); renderer.setSize(innerWidth,innerHeight,false)
@@ -28,5 +30,5 @@ export function draw(){
  for(let i=0;i<16;i++)if(shape>>i&1)block(x+(i%4+.5)*s,y+((i>>2)+.5)*s,g[67+j],s,drag?2:0)
  }
  blocks.count=count;blocks.instanceMatrix.needsUpdate=true;if(blocks.instanceColor)blocks.instanceColor.needsUpdate=true
- renderer.render(scene,cam)
+ render(scene,cam)
 }
