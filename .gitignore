@@ -1,0 +1,9 @@
+node_modules/
+dist/
+target/
+src/pkg/
+public/*.wasm
+public/*.glb
+public/*.png
+test-results/
+playwright-report/

@@ -1,0 +1,1 @@
+{"name":"slaughterhouse","private":true,"type":"module","scripts":{"dev":"vite","build":"tsc --noEmit && vite build --base=./","native":"bash tools/native.sh","test":"bash tools/test.sh","e2e":"playwright test","art":"bash tools/art.sh"}}
